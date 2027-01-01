@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fc">
+<title>USTAZ ENT — подготовка к ЕНТ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f5f7fc;--card:#fff;--ink:#182238;--muted:#778198;--line:#e7ebf3;--blue:#5364e9;--bluebg:#eef0ff;--green:#15966d;--red:#d65362;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:22px 18px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850;letter-spacing:-.5px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#5364e9,#8791ff);display:grid;place-items:center;color:white;font-size:20px}
+.topactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topnote{font-size:12px;color:var(--muted);background:white;border:1px solid var(--line);padding:8px 11px;border-radius:30px}
+.probadge{font-size:12px;font-weight:700;color:#147452;background:#eaf8f2;border:1px solid #bfe8d6;padding:8px 12px;border-radius:30px}
+h1{font-size:clamp(27px,4vw,36px);letter-spacing:-1.1px;line-height:1.17;margin:0 0 7px}
+.sub{color:var(--muted);margin:0 0 23px}
+.hero{background:linear-gradient(120deg,#202d60,#5364e9);color:white;border-radius:23px;padding:23px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:24px;top:4px;font-size:100px;opacity:.12}
+.hero p{margin:5px 0 0;color:#e0e5ff;font-size:14px;max-width:550px}
+.hero strong{font-size:21px}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 10px 30px #1d2d5508;min-width:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+h2{font-size:17px;margin:0;letter-spacing:-.3px}
+.muted{color:var(--muted);font-size:13px}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.subject{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px;text-align:left;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.subject.active{border-color:#8790ff;background:var(--bluebg)}
+.subject .emoji{font-size:22px}.subject b{font-size:13px;display:block}.subject small{font-size:11px;color:var(--muted)}
+.btn{border:0;background:var(--blue);color:white;padding:11px 15px;border-radius:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(.96)}.btn.secondary{background:var(--bluebg);color:var(--blue)}.btn.full{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.stack{display:grid;gap:10px}.statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#f8f9fd;border:1px solid var(--line);border-radius:13px;padding:13px}
+.stat strong{display:block;font-size:23px;letter-spacing:-.5px}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:7px;background:#edf0f6;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--green);width:0}
+.section{margin-top:18px}.list{display:grid;gap:8px}.row{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px}
+.row .grow{flex:1;min-width:0}.row b{font-size:13px}.row small{display:block;color:var(--muted);font-size:11px}
+.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#f1f3f8;color:#68728a}
+.quizbox{margin-top:18px}.qtext{font-size:17px;font-weight:750;margin:5px 0 14px}
+.answers{display:grid;gap:8px}.answer{border:1px solid var(--line);border-radius:12px;background:white;padding:12px;text-align:left;color:var(--ink)}
+.answer:hover{border-color:#aab1ff}.answer.correct{background:#eaf8f2;border-color:#7cc8a9}.answer.wrong{background:#fff0f1;border-color:#e5a0a8}
+.feedback{padding:12px;border-radius:12px;margin-top:12px;font-size:13px;display:none}.feedback.show{display:block}.feedback.good{background:#eaf8f2;color:#147452}.feedback.bad{background:#fff0f1;color:#a43a48}
+.hidden{display:none!important}.barhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.paybox{border:1px solid #cbd2ff;background:#f7f8ff;border-radius:15px;padding:16px;margin-top:12px}
+.paybox input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin:10px 0;background:#fff}
+footer{text-align:center;color:#a0a8b7;font-size:11px;margin-top:24px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:16px 13px 35px}.topnote{display:none}.card{padding:16px}}
+@media(max-width:390px){.subjects{grid-template-columns:1fr}.hero{padding:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">У</div>USTAZ <span style="color:#5364e9">ENT</span></div>
+  <div class="topactions">
+    <div class="topnote" id="quotaTop">Сегодня: 0 / 20</div>
+    <button class="btn secondary" id="openPayBtn" type="button">PRO — 1 990 ₸</button>
+    <span class="probadge hidden" id="proBadge">PRO активен · ∞</span>
+  </div>
+</header>
+<h1>Подготовка к ЕНТ —<br>шаг за шагом.</h1>
+<p class="sub">Бесплатно 20 вопросов каждый день. В PRO — безлимит за 1 990 ₸.</p>
+<div class="hero"><strong>Каждый день — немного ближе к цели.</strong><p>Выбери предмет, пройди тренировку и разбери ошибки. Начни с небольшого шага сегодня.</p></div>
+<div class="grid">
+<main>
+<section class="card">
+<div class="cardhead"><div><h2>Выбери предмет</h2><div class="muted">Для демонстрации доступны пробные вопросы</div></div><span class="tag">ЕНТ</span></div>
+<div class="subjects" id="subjects"></div>
+</section>
+<section class="card quizbox" id="quizCard">
+<div class="cardhead"><div><h2 id="quizTitle">Тренировка</h2><div class="muted" id="quizSub">Выбери предмет, чтобы начать</div></div><span class="tag" id="counter">0 / 0</span></div>
+<div id="quizStart" class="muted">Здесь появятся вопросы для выбранного предмета.</div>
+<div id="questionArea" class="hidden">
+<div class="progress"><span id="quizProgress"></span></div>
+<div class="qtext" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<button class="btn full hidden" id="nextBtn" style="margin-top:13px">Следующий вопрос</button>
+</div>
+<div id="limitArea" class="paybox hidden">
+  <h2 style="margin-bottom:6px">Дневной лимит (20 вопросов) исчерпан</h2>
+  <p class="muted" style="margin:0">Завтра лимит обновится автоматически, либо подключи <b>PRO за 1 990 ₸</b> и решай без ограничений.</p>
+  <button class="btn" id="limitPayBtn" style="margin-top:12px" type="button">Открыть PRO — 1 990 ₸</button>
+</div>
+<div id="resultArea" class="hidden">
+<h2 id="resultTitle">Тренировка завершена!</h2>
+<p id="resultText" class="muted"></p>
+<button class="btn" id="againBtn">Пройти ещё раз</button>
+</div>
+</section>
+</main>
+<aside class="stack">
+<section class="card">
+<div class="cardhead"><h2>Мой прогресс</h2><span class="tag" id="planTag">Free · 20/день</span></div>
+<div class="statrow">
+<div class="stat"><strong id="totalDone">0</strong><span>Ответов дано</span></div>
+<div class="stat"><strong id="accuracy">0%</strong><span>Точность</span></div>
+</div>
+<div class="section"><div class="barhead"><b style="font-size:13px">Лимит на сегодня</b><b id="dailyCountLabel" style="font-size:13px">0 / 20</b></div><div class="progress"><span id="dailyBar"></span></div></div>
+<div class="section"><div class="barhead"><b style="font-size:13px">Правильные ответы</b><b id="correctCount" style="font-size:13px">0</b></div><div class="progress"><span id="overallBar"></span></div></div>
+</section>
+<section class="card" id="payCard">
+<div class="cardhead"><h2>Тариф PRO</h2><span class="tag">1 990 ₸</span></div>
+<p class="muted" style="margin:0">Безлимитные вопросы по всем предметам без ожидания завтрашнего дня.</p>
+<div class="paybox">
+  <div style="font-size:13px"><b>Шаг 1.</b> Оплати 1 990 ₸ переводом/по ссылке менеджера (вставь сюда свой URL).</div>
+  <a class="btn full" id="payLink" href="https://t.me/" target="_blank" rel="noopener" style="margin-top:10px">Оплатить 1 990 ₸</a>
+  <div style="font-size:13px;margin-top:12px"><b>Шаг 2.</b> Введи код активации:</div>
+  <input id="promoInput" type="text" placeholder="Например: USTAZ1990">
+  <button class="btn secondary full" id="activateBtn" type="button">Активировать PRO</button>
+  <div class="muted" id="promoMsg" style="margin-top:8px"></div>
+</div>
+</section>
+</aside>
+</div>
+<footer>USTAZ ENT · Учись понимать, а не просто запоминать</footer>
+</div>
+<script>
+if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
+const FREE_DAILY_LIMIT=20;
+const PROMO_CODE='USTAZ1990';
+const subjects=[
+{id:'math',name:'Математическая грамотность',emoji:'📐',desc:'Логика и вычисления'},
+{id:'history',name:'История Казахстана',emoji:'🏛️',desc:'Исторические события'},
+{id:'reading',name:'Грамотность чтения',emoji:'📖',desc:'Работа с текстом'},
+{id:'math2',name:'Математика',emoji:'➗',desc:'Тренировочные задачи'},
+{id:'geo',name:'География',emoji:'🌍',desc:'Пример профильного предмета'},
+{id:'bio',name:'Биология',emoji:'🧬',desc:'Пример профильного предмета'}
+];
+const quizzes={
+math:[
+{q:'В магазине цена книги — 2 400 ₸. Скидка составляет 25%. Сколько стоит книга со скидкой?',a:['1 600 ₸','1 800 ₸','2 000 ₸','2 100 ₸'],c:1,e:'25% от 2 400 — это 600. Вычитаем скидку: 2 400 − 600 = 1 800 ₸.'},
+{q:'Автобус проехал 150 км за 2,5 часа. Какова его средняя скорость?',a:['50 км/ч','55 км/ч','60 км/ч','75 км/ч'],c:2,e:'Средняя скорость равна расстоянию, делённому на время: 150 ÷ 2,5 = 60 км/ч.'},
+{q:'В классе 30 учеников. 18 изучают английский язык. Какой процент класса это составляет?',a:['40%','50%','60%','70%'],c:2,e:'18 ÷ 30 × 100% = 60%.'}
+],
+history:[
+{q:'В каком году Казахстан провозгласил государственную независимость?',a:['1986','1990','1991','1995'],c:2,e:'Государственная независимость Республики Казахстан была провозглашена 16 декабря 1991 года.'},
+{q:'Как назывался свод законов, связанный с именем Тауке-хана?',a:['Жеті Жарғы','Қасым ханның қасқа жолы','Есім ханның ескі жолы','Кодекс степи'],c:0,e:'«Жеті Жарғы» — известный свод обычного права, связанный с правлением Тауке-хана.'}
+],
+reading:[
+{q:'Прочитай: «Регулярное повторение помогает лучше закреплять знания, если ученик не только перечитывает материал, но и пытается самостоятельно вспомнить его». Какую главную мысль выражает текст?',a:['Важно учиться только долго','Активное воспроизведение помогает закреплять знания','Перечитывание всегда бесполезно','Повторять нужно только перед экзаменом'],c:1,e:'Главная мысль — самостоятельное воспроизведение материала помогает закреплению знаний.'}
+],
+math2:[
+{q:'Реши уравнение: 3x − 7 = 11.',a:['4','5','6','7'],c:2,e:'3x = 18, поэтому x = 6.'},
+{q:'Найди площадь прямоугольника со сторонами 8 см и 5 см.',a:['13 см²','26 см²','40 см²','80 см²'],c:2,e:'Площадь прямоугольника: 8 × 5 = 40 см².'}
+],
+geo:[
+{q:'Какой океан является самым большим по площади?',a:['Атлантический','Индийский','Северный Ледовитый','Тихий'],c:3,e:'Тихий океан — крупнейший океан Земли по площади.'}
+],
+bio:[
+{q:'Какая структура клетки содержит основную часть наследственной информации у эукариот?',a:['Рибосома','Ядро','Клеточная мембрана','Вакуоль'],c:1,e:'У эукариот основная часть ДНК находится в ядре клетки.'}
+]
+};
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const statsKey='ustaz_ent_stats_v1';
+const dailyKey='ustaz_ent_daily_v1';
+const proKey='ustaz_ent_pro_v1';
+let stats=JSON.parse(localStorage.getItem(statsKey)||'{"total":0,"correct":0}');
+let daily=JSON.parse(localStorage.getItem(dailyKey)||'{"date":"","count":0}');
+if(daily.date!==todayKey()){daily={date:todayKey(),count:0};localStorage.setItem(dailyKey,JSON.stringify(daily));}
+let isPro=localStorage.getItem(proKey)==='1';
+let subject='math',qs=[],idx=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+const hasQuota=()=>isPro || daily.count < FREE_DAILY_LIMIT;
+
+function save(){
+  localStorage.setItem(statsKey,JSON.stringify(stats));
+  localStorage.setItem(dailyKey,JSON.stringify(daily));
+  renderStats();
+}
+function renderStats(){
+  $('totalDone').textContent=stats.total;
+  $('correctCount').textContent=stats.correct;
+  $('accuracy').textContent=(stats.total?Math.round(stats.correct/stats.total*100):0)+'%';
+  $('overallBar').style.width=(stats.total?stats.correct/stats.total*100:0)+'%';
+  if(isPro){
+    $('quotaTop').textContent='PRO · Безлимит';
+    $('dailyCountLabel').textContent='∞';
+    $('dailyBar').style.width='100%';
+    $('planTag').textContent='PRO · ∞';
+    $('openPayBtn').classList.add('hidden');
+    $('proBadge').classList.remove('hidden');
+  }else{
+    $('quotaTop').textContent=`Сегодня: ${daily.count} / ${FREE_DAILY_LIMIT}`;
+    $('dailyCountLabel').textContent=`${daily.count} / ${FREE_DAILY_LIMIT}`;
+    $('dailyBar').style.width=Math.min(100,daily.count/FREE_DAILY_LIMIT*100)+'%';
+    $('planTag').textContent='Free · 20/день';
+  }
+}
+function renderSubjects(){
+  $('subjects').innerHTML=subjects.map(s=>`<button class="subject ${s.id===subject?'active':''}" data-sub="${s.id}"><span class="emoji">${s.emoji}</span><span><b>${s.name}</b><small>${s.desc}</small></span></button>`).join('');
+  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{subject=b.dataset.sub;renderSubjects();startQuiz();});
+}
+function showLimitWall(){
+  $('quizStart').classList.add('hidden');
+  $('questionArea').classList.add('hidden');
+  $('resultArea').classList.add('hidden');
+  $('limitArea').classList.remove('hidden');
+  $('counter').textContent='Лимит';
+}
+function startQuiz(){
+  if(!hasQuota()){showLimitWall();return;}
+  qs=quizzes[subject]||[];idx=0;score=0;answered=false;
+  $('quizStart').classList.add('hidden');
+  $('resultArea').classList.add('hidden');
+  $('limitArea').classList.add('hidden');
+  $('questionArea').classList.remove('hidden');
+  $('quizTitle').textContent=subjects.find(s=>s.id===subject).name;
+  $('quizSub').textContent='Тренировочный мини-тест';
+  showQuestion();
+}
+function showQuestion(){
+  if(!hasQuota()){showLimitWall();return;}
+  answered=false;const q=qs[idx];
+  $('counter').textContent=`${idx+1} / ${qs.length}`;
+  $('quizProgress').style.width=(idx/qs.length*100)+'%';
+  $('question').textContent=q.q;
+  $('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join('');
+  $('feedback').className='feedback';$('feedback').textContent='';$('nextBtn').classList.add('hidden');
+  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.answer)));
+}
+function choose(n){
+  if(answered)return;answered=true;
+  const q=qs[idx],ok=n===q.c;
+  stats.total++;if(ok){score++;stats.correct++;}
+  if(!isPro){if(daily.date!==todayKey())daily={date:todayKey(),count:0};daily.count++;}
+  save();
+  document.querySelectorAll('[data-answer]').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');else if(i===n)b.classList.add('wrong');});
+  $('feedback').textContent=(ok?'Верно! ':'Пока неверно. ')+q.e;
+  $('feedback').className='feedback show '+(ok?'good':'bad');
+  $('nextBtn').textContent=idx===qs.length-1?'Посмотреть результат':'Следующий вопрос';
+  $('nextBtn').classList.remove('hidden');
+}
+$('nextBtn').onclick=()=>{idx++;if(idx<qs.length)showQuestion();else finish();};
+function finish(){
+  $('questionArea').classList.add('hidden');$('resultArea').classList.remove('hidden');
+  $('counter').textContent='Готово';$('resultTitle').textContent='Тренировка завершена!';
+  $('resultText').textContent=`Правильных ответов: ${score} из ${qs.length}. ${score===qs.length?'Отличная работа!':'Посмотри объяснения и попробуй ещё раз.'}`;
+}
+$('againBtn').onclick=startQuiz;
+const scrollToPay=()=>$('payCard').scrollIntoView({behavior:'smooth'});
+$('openPayBtn').onclick=scrollToPay;
+$('limitPayBtn').onclick=scrollToPay;
+$('activateBtn').onclick=()=>{
+  const val=$('promoInput').value.trim().toUpperCase();
+  if(val===PROMO_CODE){
+    isPro=true;localStorage.setItem(proKey,'1');
+    $('promoMsg').textContent='PRO активирован!';
+    renderStats();
+    if(!$('limitArea').classList.contains('hidden'))startQuiz();
+  }else{
+    $('promoMsg').textContent='Неверный код.';
+  }
+};
+renderSubjects();renderStats();
+</script>
+</body></html>
